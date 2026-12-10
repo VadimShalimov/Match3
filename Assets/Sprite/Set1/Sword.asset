@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: abcd93b53e9044a48b131a418c5c02dc, type: 3}
   m_Name: Sword
   m_EditorClassIdentifier: 
-  _sprite: {fileID: 21300000, guid: cb6d6730e659e744e80f1604f53da5c4, type: 3}
+  _sprite: {fileID: 21300000, guid: 71c10502b497eb84485f7ce03ea54f78, type: 3}
   _tileKind: 0
   _isInteractable: 1
