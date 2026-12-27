@@ -1,4 +1,5 @@
 using Game.Board;
+using Game.Utils;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
@@ -13,6 +14,7 @@ namespace DI
         {
             builder.RegisterInstance(_gameBoard);
             builder.Register<Grid>(Lifetime.Scoped);
+            builder.Register<SetupCamera>(Lifetime.Scoped);
         }
     }
 }

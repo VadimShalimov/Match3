@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Game.Tiles;
 using UnityEngine;
 using Game.GridSystem;
+using Game.Utils;
 using VContainer;
 using Grid = Game.GridSystem.Grid;
 
@@ -14,6 +15,8 @@ namespace Game.Board
         
         [SerializeField] private TileConfig _tileConfig;
         
+        [SerializeField] private SetupCamera _setupCamera;
+        
         private readonly List<Tile> _tilesToRefill = new List<Tile>();
     
         private Grid _grid;
@@ -22,6 +25,7 @@ namespace Game.Board
         {
             _grid.SetupGrid(10,10);
             CreateBoard();
+            _setupCamera.SetCamera(_grid.Width, _grid.Height, false);
         }
 
         public void CreateBoard()
@@ -41,15 +45,15 @@ namespace Game.Board
                     var tileComponent = tile.GetComponent<Tile>();
                     tileComponent.SetTileConfig(_tileConfig);
                     _grid.SetValue(x, y, tileComponent);
-                    
                 }
             }
         }
         
         [Inject]
-        private void Construct(Grid grid)
+        private void Construct(Grid grid, SetupCamera setupCamera)
         {
             _grid = grid;
+            _setupCamera = setupCamera;
         }
     }
 }
